@@ -1,0 +1,205 @@
+:root {
+  --green-deep: #123d26;
+  --green: #1f6b41;
+  --green-leaf: #4c9a5f;
+  --green-tint: #eaf4ec;
+  --white: #ffffff;
+  --ink: #1b2a21;
+  --nav-h: 76px;
+
+  /* ===== LOGO SIZES: change these numbers ===== */
+  --nav-logo-height: 55px;     /* logo in the top bar (keep under about 60px) */
+  --nav-logo-width: auto;      /* leave as auto so the logo keeps its shape */
+  --about-logo-width: 600px;   /* logo in the About section */
+  --about-logo-height: auto;   /* leave as auto so the logo keeps its shape */
+  --seal-height: 250px;         /* IndiaMART trust seal in the Reviews section */
+  --seal-x: 25px;               /* move the seal: negative = left, positive = right */
+  --seal-y: 0px;               /* move the seal: negative = up, positive = down */
+  --reviews-top-space: 50px;   /* space above the Reviews content: smaller = content sits higher */
+  --form-x: -70px;               /* move the enquiry form: negative = left, positive = right */
+  --form-y: 0px;               /* move the enquiry form: negative = up, positive = down */
+  --review-height: 300px;       /* height of each review box (the screenshot is fitted inside) */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: var(--nav-h); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body { font-family: "Source Sans 3", Arial, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--green-leaf); outline-offset: 3px; }
+
+/* ---------- Sticky navigation bar ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 5vw; background: var(--green-deep); border-bottom: 3px solid var(--green-leaf);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
+.brand img { height: var(--nav-logo-height); width: var(--nav-logo-width); object-fit: contain; }
+.logo-box { width: var(--nav-logo-height); height: var(--nav-logo-height); border-radius: 6px; }
+.logo-box { display: grid; place-items: center; background: var(--white); color: var(--green); font: 800 1.1rem "Archivo", sans-serif; }
+.brand-name { font: 800 1.25rem "Archivo", sans-serif; line-height: 1.1; }
+.nav ul { display: flex; gap: 6px; list-style: none; }
+.nav ul a { display: block; white-space: nowrap; padding: 8px 14px; border-radius: 6px; text-decoration: none; color: var(--white); font-weight: 600; }
+.nav ul a:hover { background: rgba(255, 255, 255, 0.15); color: var(--white); }
+.nav ul li:last-child a { background: var(--white); color: var(--green); }
+.nav ul li:last-child a:hover { background: var(--green-tint); color: var(--green-deep); }
+
+/* ---------- Hero ---------- */
+.hero { min-height: calc(100vh - var(--nav-h)); background: var(--green); }
+.hero-photo {
+  position: relative; width: 100%;
+  height: calc((100vh - var(--nav-h)) * 0.78); min-height: 320px;
+  background: #555;
+}
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tagline {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 0 8vw; text-align: center;
+  font: 800 clamp(1.8rem, 4vw, 3.4rem)/1.15 "Archivo", sans-serif; color: var(--white);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.caption { padding: 24px 5vw; border-top: 4px solid var(--green-leaf); }
+.caption h2 { font: 800 1.35rem "Archivo", sans-serif; color: var(--white); }
+.caption p { color: #d6ecdc; }
+
+/* ---------- Pages (sections) ---------- */
+.page { padding: 60px 5vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
+.light { background: var(--white); }
+.tint { background: var(--green-tint); }
+.green { background: var(--green); color: var(--white); }
+/* Section headings: white text on a green ribbon that starts at the left edge */
+.page h2 {
+  font: 800 2rem "Archivo", sans-serif; color: var(--white);
+  background: var(--green); padding: 10px 72px 10px 5vw; margin-left: -5vw;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 50%, 100% 100%, 0 100%);
+}
+.page.green h2 { background: var(--green-deep); }
+.page p { max-width: 65ch; }
+
+.btn {
+  display: inline-block; padding: 12px 24px; border: 2px solid var(--green); border-radius: 6px; cursor: pointer;
+  background: var(--green); color: var(--white); font: 600 1rem "Source Sans 3", sans-serif; text-decoration: none;
+}
+.btn:hover { background: var(--green-deep); border-color: var(--green-deep); }
+.btn.outline { background: transparent; color: var(--green); }
+.btn.outline:hover { background: var(--green); color: var(--white); }
+
+.green .btn { background: var(--white); color: var(--green); border-color: var(--white); }
+.green .btn:hover { background: var(--green-tint); color: var(--green-deep); }
+
+/* About: text on the left, logo on the right */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; width: 100%; }
+.about-text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.about-logo { display: grid; place-items: center; }
+.about-logo img { width: var(--about-logo-width); height: var(--about-logo-height); max-width: 100%; object-fit: contain; }
+
+/* Business details */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+.fact { background: var(--white); border-left: 5px solid var(--green-leaf); border-radius: 6px; padding: 16px 18px; }
+.fact span { display: block; font-size: 0.85rem; color: #5a6b60; }
+.fact strong { font: 800 1.05rem "Archivo", sans-serif; color: var(--green-deep); }
+
+/* Manufacturing: 3 products */
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; }
+.product { background: var(--white); color: var(--ink); border-radius: 8px; overflow: hidden; }
+.product-photo {
+  position: relative; display: grid; place-items: center; height: clamp(150px, 26vh, 250px);
+  background: var(--green-tint); color: #5a6b60; font-weight: 600;
+}
+.product-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.details-btn {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; background: var(--green-deep); color: var(--white); font-weight: 600; text-decoration: none;
+}
+.details-btn::after { content: "\2192"; font-size: 1.2rem; line-height: 1; }
+.details-btn:hover { background: var(--green); }
+.product-name { padding: 12px 16px; background: var(--green-tint); color: var(--green-deep); font: 800 1.1rem "Archivo", sans-serif; text-align: center; }
+
+/* Reviews: screenshots cycle on the left, IndiaMART seal on the right */
+.rating { font-weight: 600; color: var(--green); }
+.green .rating { color: var(--white); }
+.reviews-row { display: grid; grid-template-columns: 1fr 300px; gap: 32px; width: 100%; align-items: stretch; }
+
+.page.reviews-page { justify-content: flex-start; padding-top: var(--reviews-top-space); }
+.carousel-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }   /* two equal halves */
+.carousel { position: relative; height: var(--review-height); min-width: 0; }
+.slide {
+  position: absolute; inset: 0; margin: 0; display: grid; place-items: center;
+  background: var(--white); color: #5a6b60; font-weight: 600; border-radius: 8px; overflow: hidden;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.slide.active { opacity: 1; }
+.carousel:not(.js) .slide:first-child { opacity: 1; }
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--white); }
+
+/* The seal floats inside its own fixed column, so changing its size or place never moves anything else */
+.seal-slot { position: relative; }
+.seal {
+  position: absolute; top: 50%; left: 50%; display: block;
+  transform: translate(calc(-50% + var(--seal-x)), calc(-50% + var(--seal-y)));
+}
+.seal img { display: block; height: var(--seal-height); width: auto; max-width: none; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+.info { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.info h3 { font: 800 1.2rem "Archivo", sans-serif; color: var(--green-deep); }
+.info table { border-collapse: collapse; }
+.info td { padding: 4px 18px 4px 0; }
+.info a { color: var(--green); }
+.info a.btn { color: var(--green); }
+.info a.btn:hover { color: var(--white); }
+.info .address { max-width: 40ch; }
+.form { display: flex; flex-direction: column; gap: 12px; transform: translate(var(--form-x), var(--form-y)); }
+.form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.95rem; }
+.form input, .form textarea { padding: 10px; border: 1px solid #b7cdbd; border-radius: 6px; font: inherit; }
+.form .btn { align-self: flex-start; }
+.form .btn:disabled { opacity: 0.6; cursor: wait; }
+.form input:user-invalid, .form textarea:user-invalid { border-color: #b3261e; }
+.phone-field { display: flex; }
+.phone-field .cc {
+  display: grid; place-items: center; padding: 0 14px; font-weight: 600; color: var(--green-deep);
+  background: var(--white); border: 1px solid #b7cdbd; border-right: 0; border-radius: 6px 0 0 6px;
+}
+.phone-field input { flex: 1; min-width: 0; border-radius: 0 6px 6px 0; }
+.form-note { font-size: 0.9rem; color: #5a6b60; }
+.form-status { font-weight: 600; min-height: 1.4em; }
+.form-status.ok { color: var(--green); }
+.form-status.error { color: #b3261e; }
+
+/* Invisible markers the nav links jump to. They sit where each page naturally starts,
+   so clicking a link works from anywhere, even though the pages are stacked. */
+.anchor { display: block; height: 0; }
+
+@media (max-width: 1100px) {
+  .nav ul a { padding: 8px 9px; font-size: 0.9rem; }
+  .brand-name { font-size: 1.1rem; }
+}
+
+/* ---------- Scroll effect: each page slides up over the previous one ---------- */
+@media (min-width: 900px) and (min-height: 640px) {
+  .stack > section {
+    position: sticky; top: var(--nav-h);
+    min-height: calc(100vh - var(--nav-h));
+    box-shadow: 0 -14px 30px rgba(18, 61, 38, 0.22);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  :root { --nav-h: 120px; }
+  .nav { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
+  .nav ul { flex-wrap: wrap; }
+  .nav ul a { padding: 6px 10px; font-size: 0.95rem; }
+  .hero { min-height: 0; }
+  .facts, .contact-grid, .about-grid, .products, .reviews-row, .carousel-pair { grid-template-columns: 1fr; }
+  .seal-slot { min-height: 120px; }
+}
+
+/* If a visitor has "reduce motion" turned on, reviews become a swipeable row instead of fading */
+@media (prefers-reduced-motion: reduce) {
+  .carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; }
+  .slide { position: relative; flex: 0 0 100%; opacity: 1; animation: none; scroll-snap-align: start; }
+}
